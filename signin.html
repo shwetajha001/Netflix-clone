@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In – Netflix Clone</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="signin-page">
+    <h1>Sign In</h1>
+    <form id="signinForm">
+      <input type="email" id="email" placeholder="Email" required>
+      <input type="password" id="password" placeholder="Password" required>
+      <button type="submit" class="btn btn-red">Sign In</button>
+    </form>
+    <p>Don't have an account? <a href="signup.html">Sign up here</a></p>
+  </div>
+
+  <script>
+    document.getElementById("signinForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      // Get values
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+
+      // Fake authentication (you can expand later)
+      if (email && password) {
+        // Save session info in localStorage
+        localStorage.setItem("user", email);
+        // Redirect to movies page
+        window.location.href = "movies.html";
+      } else {
+        alert("Please enter valid credentials.");
+      }
+    });
+  </script>
+
+  <style>
+    body {
+      background: black;
+      color: white;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .signin-page {
+      background: #111;
+      padding: 40px;
+      border-radius: 10px;
+      width: 300px;
+      text-align: center;
+    }
+    .signin-page input {
+      display: block;
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 5px;
+    }
+    .signin-page button {
+      width: 100%;
+    }
+    a {
+      color: #e50914;
+    }
+  </style>
+</body>
+</html>

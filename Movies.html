@@ -1,0 +1,206 @@
+<script>
+    // Check if user is logged in
+if (!localStorage.getItem("user")) {
+  window.location.href = "signin.html"; // redirect if not logged in
+}
+function displayMovies(movies) {
+  moviesContainer.innerHTML = "";
+  if (!movies) {
+    moviesContainer.innerHTML = "<p>No results found.</p>";
+    return;
+  }
+  movies.forEach(movie => {
+    const div = document.createElement("div");
+    div.classList.add("movie-card");
+    div.innerHTML = `
+      <img src="${movie.Poster !== "N/A" ? movie.Poster : "assets/images/placeholder.png"}" alt="${movie.Title}">
+      <h3>${movie.Title}</h3>
+      <p>${movie.Year}</p>
+      <button onclick="watchTrailer('${movie.Title}')">▶ Watch Trailer</button>
+    `;
+    moviesContainer.appendChild(div);
+  });
+}
+
+function watchTrailer(title) {
+  const query = encodeURIComponent(title + " trailer");
+  window.open(`https://www.youtube.com/results?search_query=${query}`, "_blank");
+}
+function displayMovies(movies) {
+  moviesContainer.innerHTML = "";
+  if (!movies) {
+    moviesContainer.innerHTML = "<p>No results found.</p>";
+    return;
+  }
+
+  movies.forEach(movie => {
+    const div = document.createElement("div");
+    div.classList.add("movie-card");
+    div.innerHTML = `
+      <img src="${movie.Poster !== "N/A" ? movie.Poster : 'assets/images/placeholder.png'}" alt="${movie.Title}">
+      <h3>${movie.Title}</h3>
+      <p>${movie.Year}</p>
+    `;
+    // Add click event to open YouTube trailer
+    div.addEventListener("click", () => {
+      const query = encodeURIComponent(movie.Title + " trailer");
+      window.open(`https://www.youtube.com/results?search_query=${query}`, "_blank");
+    });
+
+    moviesContainer.appendChild(div);
+  });
+}
+function displayMovies(movies) {
+  moviesContainer.innerHTML = "";
+  if (!movies) {
+    moviesContainer.innerHTML = "<p>No results found.</p>";
+    return;
+  }
+
+  movies.forEach(movie => {
+    const div = document.createElement("div");
+    div.classList.add("movie-card");
+    div.innerHTML = `
+      <img src="${movie.Poster !== "N/A" ? movie.Poster : 'assets/images/placeholder.png'}" alt="${movie.Title}">
+      <h3>${movie.Title}</h3>
+      <p>${movie.Year}</p>
+    `;
+
+    // Add click to open trailer modal
+    div.addEventListener("click", () => {
+      openTrailer(movie.Title);
+    });
+
+    moviesContainer.appendChild(div);
+  });
+}
+function openTrailer(title) {
+  // Encode the search query
+  const query = encodeURIComponent(title + " trailer");
+  
+  // Create modal
+  const modal = document.createElement("div");
+  modal.classList.add("modal");
+  modal.innerHTML = `
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <iframe width="560" height="315" 
+        src="https://www.youtube.com/embed?listType=search&list=${query}" 
+        frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+    </div>
+  `;
+  document.body.appendChild(modal);
+
+  // Close button
+  modal.querySelector(".close").onclick = () => modal.remove();
+
+  // Click outside to close
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) modal.remove();
+  });
+}
+
+</script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Browse Movies – Netflix Clone</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <span><img width="80" src="assets/images/logo.svg" alt="Netflix"></span>
+    <div>
+      <button class="btn btn-red-sm" onclick="window.location.href='index.html'">Home</button>
+    </div>
+  </nav>
+
+  <div class="movies-page">
+    <h1>Browse Movies</h1>
+
+    <!-- Search Bar -->
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Search for movies...">
+      <button class="btn btn-red" onclick="searchMovies()">Search</button>
+    </div>
+
+    <!-- Movies Grid -->
+    <div id="moviesContainer" class="movies-grid"></div>
+  </div>
+
+  <script>
+    const API_KEY = "c1767f09"; // put your OMDb API key here
+    const moviesContainer = document.getElementById("moviesContainer");
+
+    // Default load: some movies
+    async function loadDefaultMovies() {
+      const response = await fetch(`https://www.omdbapi.com/?apikey=${API_KEY}&s=avengers`);
+      const data = await response.json();
+      displayMovies(data.Search);
+    }
+
+    // Search function
+    async function searchMovies() {
+      const query = document.getElementById("searchInput").value;
+      if (!query) return;
+      const response = await fetch(`https://www.omdbapi.com/?apikey=${API_KEY}&s=${query}`);
+      const data = await response.json();
+      displayMovies(data.Search);
+    }
+
+    // Display movies
+    function displayMovies(movies) {
+      moviesContainer.innerHTML = "";
+      if (!movies) {
+        moviesContainer.innerHTML = "<p>No results found.</p>";
+        return;
+      }
+      movies.forEach(movie => {
+        const div = document.createElement("div");
+        div.classList.add("movie-card");
+        div.innerHTML = `
+          <img src="${movie.Poster !== "N/A" ? movie.Poster : "assets/images/placeholder.png"}" alt="${movie.Title}">
+          <h3>${movie.Title}</h3>
+          <p>${movie.Year}</p>
+        `;
+        moviesContainer.appendChild(div);
+      });
+    }
+
+    loadDefaultMovies(); // load default movies on page load
+  </script>
+
+  <style>
+    .movies-page {
+      padding: 20px;
+      color: white;
+      background: black;
+      min-height: 100vh;
+    }
+    .search-bar {
+      margin: 20px 0;
+    }
+    .search-bar input {
+      padding: 10px;
+      width: 250px;
+    }
+    .movies-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 15px;
+    }
+    .movie-card {
+      background: #111;
+      padding: 10px;
+      border-radius: 8px;
+      text-align: center;
+    }
+    .movie-card img {
+      width: 100%;
+      border-radius: 6px;
+    }
+  </style>
+</body>
+</html>
